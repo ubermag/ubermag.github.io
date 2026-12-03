@@ -4,19 +4,70 @@ Changelog
 
 Format follows `keep a changelog <https://keepachangelog.com/en/>`__.
 
-Upcoming
-========
+2026.12 (Dec xx, 2026)
+======================
+
+Development is now using ``pixi`` for dependency management and the
+``[dev]`` extra has been removed from dependencies.
+
+Data handling in ``micromagneticdata`` and ``ubermagtable`` has been refactored
+internally and reading is now done in the adapter packages ``oommfc`` and
+``mumax3c``, which implement plugins for ``micromagneticdata``. In the normal
+Ubermag workflow these changes are not visible. People who relied on lower-level
+functionality to create ``ubermagtable.Table`` objects directly (instead of
+relying on either ``system.table`` or ``drive.table``) will have to adapt their
+workflow.
+
+Added
+-----
+``micromagneticdata``
+  - A new plugin system for data reading been added, which facilitates support for
+    arbitrary adapter packages.
+    (`#61 <https://github.com/ubermag/micromagneticdata/pull/61>`__,
+    `#95 <https://github.com/ubermag/micromagneticdata/pull/95>`__,
+    `#96 <https://github.com/ubermag/micromagneticdata/pull/96>`__)
+
+``micromagneticmodel``
+  - ``system.m`` can now be a ``pyvista.UnstructuredGrid`` to support
+    finite-element calculators. (`#103
+    <https://github.com/ubermag/micromagneticmodel/pull/103>`__)
+
+``mumax3c``
+  - A new ``plugins`` subpackage implementing the interface defined in
+    ``micromagneticdata``. (`#78 <https://github.com/ubermag/mumax3c/pull/78>`__)
+
+``oommfc``
+  - A new ``plugins`` subpackage implementing the interface defined in
+    ``micromagneticdata``. (`#150 <https://github.com/ubermag/oommfc/pull/150>`__)
+
+Changed
+-------
+``micromagneticmodel``
+  - Base classes for adapter packages have been moved to a new submodule
+    ``micromagneticmodel.adapter_base``. (`#101
+    <https://github.com/ubermag/micromagneticmodel/pull/101>`__)
+
+``micromagneticdata``
+  - Reading simulation output now requires the adapter package that was used to
+    run the simulation.
 
 Removed
 -------
 
 ``discretisedfield``
-  - Custom matplotlib style.
-    (`#551 <https://github.com/ubermag/discretisedfield/pull/551/`__)
+  - The custom matplotlib style has been removed. The old style can be obtained
+    from
+    https://github.com/ubermag/discretisedfield/blob/0.92.0/discretisedfield/plotting/plotting-style.mplstyle
+    if needed. (`#551 <https://github.com/ubermag/discretisedfield/pull/551/`__)
 
 ``ubermagtable``
-  - Custom matplotlib style.
-    (`#69 <https://github.com/ubermag/ubermagtable/pull/69>`__)
+  - The classmethod ``Table.fromfile`` has been removed. Use either
+    ``oommfc.plugins.table_from_file`` or ``mumax3c.plugins.table_from_file``
+    instead. (`#50 <https://github.com/ubermag/ubermagtable/pull/50>`__)
+  - The custom matplotlib style has been removed. The old style can be obtained
+    from
+    https://github.com/ubermag/ubermagtable/blob/0.62.0/ubermagtable/util/plotting-style.mplstyle
+    if needed. (`#69 <https://github.com/ubermag/ubermagtable/pull/69>`__)
 
 
 2025.06 (Jun 04, 2025)
