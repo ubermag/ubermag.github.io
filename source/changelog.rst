@@ -21,8 +21,8 @@ workflow.
 Added
 -----
 ``micromagneticdata``
-  - A new plugin system for data reading been added, which facilitates support for
-    arbitrary adapter packages.
+  - A new plugin system for data reading has been added, which facilitates support
+    for arbitrary adapter packages.
     (`#61 <https://github.com/ubermag/micromagneticdata/pull/61>`__,
     `#95 <https://github.com/ubermag/micromagneticdata/pull/95>`__,
     `#96 <https://github.com/ubermag/micromagneticdata/pull/96>`__)
@@ -34,22 +34,26 @@ Added
 
 ``mumax3c``
   - A new ``plugins`` subpackage implementing the interface defined in
-    ``micromagneticdata``. (`#78 <https://github.com/ubermag/mumax3c/pull/78>`__)
+    ``micromagneticdata`` has been added.
+    (`#78 <https://github.com/ubermag/mumax3c/pull/78>`__)
 
 ``oommfc``
   - A new ``plugins`` subpackage implementing the interface defined in
-    ``micromagneticdata``. (`#150 <https://github.com/ubermag/oommfc/pull/150>`__)
+    ``micromagneticdata`` has been added.
+    (`#150 <https://github.com/ubermag/oommfc/pull/150>`__)
 
 Changed
 -------
 ``micromagneticmodel``
   - Base classes for adapter packages have been moved to a new submodule
-    ``micromagneticmodel.adapter_base``. (`#101
+    ``micromagneticmodel.adapter_base``. Users do not interact with these
+    classes directly in the normal ubermag workflow. (`#101
     <https://github.com/ubermag/micromagneticmodel/pull/101>`__)
 
 ``micromagneticdata``
-  - Reading simulation output now requires the adapter package that was used to
-    run the simulation.
+  - The adapter package that was used to run simulations now has to be installed
+    when reading simulation output as it provides the required plugins.
+    (`#61 <https://github.com/ubermag/micromagneticdata/pull/61>`__)
 
 Removed
 -------
