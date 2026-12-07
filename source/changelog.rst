@@ -7,6 +7,8 @@ Format follows `keep a changelog <https://keepachangelog.com/en/>`__.
 2026.12 (Dec 06, 2026)
 ======================
 
+All packages now require ``python >= 3.11``.
+
 Development is now using ``pixi`` for dependency management and the
 ``[dev]`` extra has been removed from dependencies.
 

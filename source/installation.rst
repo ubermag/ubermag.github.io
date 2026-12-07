@@ -51,7 +51,7 @@ Installation environment
 
       .. code-block::
 
-         $ conda create -n ubermag_env python=3.11
+         $ conda create -n ubermag_env python=3.14
          $ conda activate ubermag_env
 
    .. tab-item:: pip + venv
