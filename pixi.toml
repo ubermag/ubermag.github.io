@@ -1,9 +1,8 @@
 [workspace]
 channels = ["conda-forge"]
 name = "ubermag-website"
-# osx-arm64 is temporarily omitted pending the updated oommfc/oommf pin;
 # win-64 is omitted because the Makefile build needs make and rsync.
-platforms = ["linux-64", "osx-64"]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
 version = "0.1.0"
 
 [dependencies]
