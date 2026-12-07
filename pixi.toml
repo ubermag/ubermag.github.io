@@ -1,0 +1,26 @@
+[workspace]
+channels = ["conda-forge"]
+name = "ubermag-website"
+# osx-arm64 is temporarily omitted pending the updated oommfc/oommf pin;
+# win-64 is omitted because the Makefile build needs make and rsync.
+platforms = ["linux-64", "osx-64"]
+version = "0.1.0"
+
+[dependencies]
+python = "3.14.*"
+nbsphinx = ">=0.8.5"
+pydata-sphinx-theme = ">=0.6.3"
+sphinx = ">=4.1"
+sphinx-copybutton = ">=0.4"
+sphinx-design = "*"
+ubermag = "==2026.12"
+astropy = "*"
+
+[tasks]
+prepare = { cmd = "make prepare", description = "Clone the latest package docs and tutorials." }
+prepare-local = { cmd = "make prepare-local", description = "Copy docs from sibling package checkouts." }
+html = { cmd = "make html", description = "Build the website." }
+build = { depends-on = ["prepare", "html"], description = "Prepare the sources and build the website." }
+build-local = { depends-on = ["prepare-local", "html"], description = "Prepare from sibling checkouts and build the website." }
+linkcheck = { cmd = "make linkcheck", description = "Check the website links." }
+clean = { cmd = "make clean", description = "Remove generated sources and build output." }
