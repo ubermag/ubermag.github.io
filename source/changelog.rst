@@ -4,7 +4,7 @@ Changelog
 
 Format follows `keep a changelog <https://keepachangelog.com/en/>`__.
 
-2026.12 (Dec xx, 2026)
+2026.12 (Dec 06, 2026)
 ======================
 
 Development is now using ``pixi`` for dependency management and the
