@@ -2,3 +2,6 @@
 _autosummary
 notebooks
 build
+.pixi/
+pixi.lock
+__pycache__/
